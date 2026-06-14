@@ -193,8 +193,8 @@ static int s_batt_width      = 44;
 #define STAT_BATT_HEIGHT     15
 #define STAT_BATT_NIB_WIDTH   3 // >= 3
 #define STAT_BATT_NIB_HEIGHT  5 // >= 3
-#define STAT_BT_ICON_LEFT    -2 // 0
-#define STAT_BT_ICON_TOP      2
+#define STAT_BT_ICON_LEFT     0
+#define STAT_BT_ICON_TOP      4
 #define STAT_CHRG_ICON_LEFT  76
 #define STAT_CHRG_ICON_TOP    2
 
@@ -923,7 +923,7 @@ void process_show_ampm() {
 }
 
 void position_connection_layer() {
-  int connection_vert_offset = 0;
+  int connection_vert_offset = -3;
   if ( strcmp(lang_gen.language,"RU") == 0 ) {
     connection_vert_offset = SY(2);
   }
