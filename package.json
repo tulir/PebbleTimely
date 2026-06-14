@@ -142,6 +142,7 @@
       "request_weather": 106,
       "weather_temp": 107,
       "weather_cond": 108,
+      "phone_battery": 2930,
       "trans_abbr_sunday": 500,
       "trans_abbr_monday": 501,
       "trans_abbr_tuesday": 502,

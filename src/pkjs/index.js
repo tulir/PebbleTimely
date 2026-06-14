@@ -281,12 +281,15 @@ var WMOclimacon = {
 function sendWeather(temp, cond_icon) {
   if (isItNight() && cond_icon == CLIMACON['sun']) { cond_icon = getMoonIcon(); }
   if (cond_icon == CLIMACON['moon']) { cond_icon = getMoonIcon(); }
-  console.log('Sending Weather: ' + temp + '  ' + cond_icon);
-  Pebble.sendAppMessage({
-    message_type: 106,
-    weather_temp: temp,
-    weather_cond: cond_icon,
-  });
+  navigator.getBattery().then(batt => {
+    console.log('Sending Weather: ' + temp + '  ' + cond_icon);
+    Pebble.sendAppMessage({
+      message_type: 106,
+      weather_temp: temp,
+      weather_cond: cond_icon,
+      phone_battery: Math.round(batt.level * 100),
+    });
+  })
 }
 
 var locationOptions = { "timeout": 15000, "maximumAge": 60000, "enableHighAccuracy": false }; // 15 second timeout, allow 1 min cached

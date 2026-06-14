@@ -139,6 +139,7 @@ static int s_batt_width      = 44;
 #define AK_REQUEST_WEATHER      106
 #define AK_WEATHER_TEMP         107
 #define AK_WEATHER_COND         108
+#define AK_PHONE_BATTERY        2930
 
 #define AK_TRANS_ABBR_SUNDAY    500
 #define AK_TRANS_ABBR_MONDAY    501
@@ -224,6 +225,9 @@ weather_data weather = {
   .requests = 0,
   .failures = 0,
 };
+
+int16_t phone_battery = -1;
+char phone_battery_text[5];
 
 persist settings = {
   .version    = 13,
@@ -1308,6 +1312,9 @@ void generate_vibe(uint32_t vibe_pattern_number) {
 void update_connection() {
   text_layer_set_text(text_connection_layer, bluetooth_connected ? lang_gen.statuses[0] : lang_gen.statuses[1]) ;
   if (bluetooth_connected) {
+    if (phone_battery >= 0) {
+      text_layer_set_text(text_connection_layer, phone_battery_text);
+    }
     generate_vibe(settings.vibe_pat_connect);  // non-op, by default
     bitmap_layer_set_bitmap(bmp_connection_layer, image_connection_icon);
   } else {
@@ -1700,6 +1707,14 @@ void in_js_ready_handler(DictionaryIterator *received, void *context) {
 void in_weather_handler(DictionaryIterator *received, void *context) {
     Tuple *appkey     = dict_find(received, AK_WEATHER_TEMP);
     if (appkey != NULL)     { weather.current = appkey->value->int16; }
+    appkey = dict_find(received, AK_PHONE_BATTERY);
+    if (appkey != NULL) {
+      phone_battery = appkey->value->int16;
+      snprintf(phone_battery_text, sizeof(phone_battery_text), "%d%%", phone_battery);
+      if (bluetooth_connected) {
+        text_layer_set_text(text_connection_layer, phone_battery_text);
+      }
+    }
     appkey = dict_find(received, AK_WEATHER_COND);
     if (appkey != NULL)     { snprintf(weather.condition, sizeof(weather.condition), "%s", appkey->value->cstring); }
     layer_mark_dirty(weather_layer);
