@@ -783,6 +783,18 @@ void update_seconds_text(TextLayer *which_layer) {
   text_layer_set_text(which_layer, seconds_text);
 }
 
+char s_step_buffer[6];
+int step_count = 0;
+
+void update_step_count() {
+  step_count = (int)health_service_sum_today(HealthMetricStepCount);
+  if (step_count < 1000) {
+    snprintf(s_step_buffer, sizeof(s_step_buffer), "%d", step_count);
+  } else {
+    snprintf(s_step_buffer, sizeof(s_step_buffer), "%d.%01dk", step_count / 1000, (step_count % 1000) / 100);
+  }
+}
+
 char * get_doy_text() {
   static char doy_text[] = "D000";
   strftime(doy_text, sizeof(doy_text), "D%j", currentTime);
@@ -802,6 +814,11 @@ char * get_dliy_text() {
 
 void update_doy_text(TextLayer *which_layer) {
   text_layer_set_text(which_layer, get_doy_text());
+}
+
+void update_step_text(TextLayer *which_layer) {
+  update_step_count();
+  text_layer_set_text(which_layer, s_step_buffer);
 }
 
 void update_dliy_text(TextLayer *which_layer) {
@@ -896,6 +913,8 @@ void process_show_day() {
 }
 
 void process_show_ampm() {
+  update_step_text(ampm_layer);
+  return;
   // RIGHT
   switch ( settings.show_am_pm ) {
   case 0: // Hide
