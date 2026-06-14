@@ -530,7 +530,7 @@ void calendar_layer_update_callback(Layer *me, GContext* ctx) {
 
       if (col == specialDay) {
         current = cal_bold;
-        font_vert_offset = -3;
+        font_vert_offset = -4;
         if (strcmp(lang_gen.language,"RU") == 0 ) { font_vert_offset = -2; }
       }
       // draw the cell background
@@ -566,7 +566,7 @@ void calendar_layer_update_callback(Layer *me, GContext* ctx) {
             setInvColors(ctx);
           }
           current = bold;
-          font_vert_offset = -3;
+          font_vert_offset = -4;
         }
 
         // draw the cell background
