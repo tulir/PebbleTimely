@@ -403,7 +403,7 @@ void splash_layer_update_callback(Layer *me, GContext* ctx) {
     (void)me; // 144x72
     setColors(ctx);
     graphics_draw_text(ctx, "Timely", fonts_get_system_font(FONT_KEY_GOTHIC_28_BOLD), GRect(0, 0, device_width, SY(36)), GTextOverflowModeWordWrap, GTextAlignmentCenter, NULL);
-    graphics_draw_text(ctx, CONFIG_VERSION, fonts_get_system_font(FONT_KEY_GOTHIC_28), GRect(0, SY(32), device_width, SY(36)), GTextOverflowModeWordWrap, GTextAlignmentCenter, NULL);
+    graphics_draw_text(ctx, "Meow", fonts_get_system_font(FONT_KEY_GOTHIC_28), GRect(0, SY(32), device_width, SY(36)), GTextOverflowModeWordWrap, GTextAlignmentCenter, NULL);
 }
 
 void calendar_layer_update_callback(Layer *me, GContext* ctx) {
@@ -890,6 +890,8 @@ void process_show_week() {
 }
 
 void process_show_day() {
+  update_doy_text(day_layer);
+  return;
   // MIDDLE
   switch ( settings.show_day ) {
   case 0: // Hide
